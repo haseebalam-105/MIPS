@@ -1,0 +1,81 @@
+m255
+K3
+13
+cModel Technology
+Z0 dE:\ICA\lab_Tasks\Project\simulation\qsim
+vmips_top
+Z1 I7GZ8lYiS]938n6MDKF^lk1
+Z2 V:lT`9DB6k;EDz8d3_<03K3
+Z3 dE:\ICA\lab_Tasks\Project\simulation\qsim
+Z4 w1798096155
+Z5 8MIPS_Project.vo
+Z6 FMIPS_Project.vo
+L0 31
+Z7 OV;L;10.1d;51
+r1
+31
+Z8 !s90 -work|work|MIPS_Project.vo|
+Z9 o-work work -O0
+!i10b 1
+Z10 !s100 n1MkKlnlj9bXjWAdi;gdT2
+!s85 0
+Z11 !s108 1798096158.879000
+Z12 !s107 MIPS_Project.vo|
+!s101 -O0
+vmips_top_vlg_check_tst
+!i10b 1
+!s100 Sz<VPdNS4TU@:c<jPf=5T0
+IC9`L>I@V7?o=@V;oT@KGo1
+Z13 VZEzYHn[76]YW7UV;l=CG02
+R3
+Z14 w1798096152
+Z15 8Waveform3.vwf.vt
+Z16 FWaveform3.vwf.vt
+L0 59
+R7
+r1
+!s85 0
+31
+Z17 !s108 1798096159.352000
+Z18 !s107 Waveform3.vwf.vt|
+Z19 !s90 -work|work|Waveform3.vwf.vt|
+!s101 -O0
+R9
+vmips_top_vlg_sample_tst
+!i10b 1
+!s100 VSHGnTm9oJgMi]DXGZe[f2
+I7KjKc8TP7YRPBO?1SFYaN2
+Z20 V7iUS=Nh173Do4UTO;YHJB3
+R3
+R14
+R15
+R16
+L0 29
+R7
+r1
+!s85 0
+31
+R17
+R18
+R19
+!s101 -O0
+R9
+vmips_top_vlg_vec_tst
+!i10b 1
+!s100 UW`1^gm^hYjm`ER1Fn^zA3
+I76BjikO7Z9h40bDcH^0B^1
+Z21 Vl9@`j0CI]RimFDcZgB[G52
+R3
+R14
+R15
+R16
+Z22 L0 2814
+R7
+r1
+!s85 0
+31
+R17
+R18
+R19
+!s101 -O0
+R9

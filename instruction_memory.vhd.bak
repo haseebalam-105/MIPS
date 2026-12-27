@@ -1,0 +1,33 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity instruction_memory is
+    port (
+        address     : in  STD_LOGIC_VECTOR(31 downto 0);
+        instruction : out STD_LOGIC_VECTOR(31 downto 0)
+    );
+end instruction_memory;
+
+architecture simple of instruction_memory is
+begin
+    process(address)
+    begin
+        case address(6 downto 2) is
+            when "00000" => instruction <= X"20080020";
+            when "00001" => instruction <= X"20090000";
+            when "00010" => instruction <= X"200A0003";
+            when "00011" => instruction <= X"200B0000";
+            when "00100" => instruction <= X"8D0C0000";
+            when "00101" => instruction <= X"016C5820";
+            when "00110" => instruction <= X"21080004";
+            when "00111" => instruction <= X"21290001";
+            when "01000" => instruction <= X"152AFFFB";
+            when "01001" => instruction <= X"112A0001";
+            when "01010" => instruction <= X"20150063";
+            when "01011" => instruction <= X"AC0B002C";
+            when "01100" => instruction <= X"1000FFFF";
+            when others => instruction <= X"00000000";
+        end case;
+    end process;
+end simple;

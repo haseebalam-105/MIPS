@@ -1,0 +1,94 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity control_unit is
+    port (
+        opcode      : in  STD_LOGIC_VECTOR(5 downto 0);
+        funct       : in  STD_LOGIC_VECTOR(5 downto 0);
+        RegDst      : out STD_LOGIC;
+        ALUSrc      : out STD_LOGIC;
+        MemToReg    : out STD_LOGIC;
+        RegWrite    : out STD_LOGIC;
+        MemRead     : out STD_LOGIC;
+        MemWrite    : out STD_LOGIC;
+        Branch      : out STD_LOGIC;
+        PCSrc       : out STD_LOGIC;
+        Operation   : out STD_LOGIC_VECTOR(2 downto 0);
+        ALUOP       : out STD_LOGIC_VECTOR(1 downto 0);
+        RegDst_NA   : out STD_LOGIC;
+        ALUSrc_NA   : out STD_LOGIC;
+        MemToReg_NA : out STD_LOGIC;
+        PCSrc_NA    : out STD_LOGIC
+    );
+end control_unit;
+
+architecture simple of control_unit is
+begin
+    process(opcode, funct)
+    begin
+        -- Safe default values: controls are inactive.
+        RegDst <= '0'; ALUSrc <= '0'; MemToReg <= '0';
+        RegWrite <= '0'; MemRead <= '0'; MemWrite <= '0';
+        Branch <= '0'; PCSrc <= '0';
+        Operation <= "010"; ALUOP <= "00";
+
+        -- NA flags: 1 means that this MUX selection is not used
+        -- by the current instruction. The select pin itself stays at 0.
+        RegDst_NA <= '0'; ALUSrc_NA <= '0';
+        MemToReg_NA <= '0'; PCSrc_NA <= '0';
+
+        if opcode = "000000" then
+            -- R-type: destination is rd, both ALU inputs are registers.
+            RegDst <= '1'; RegWrite <= '1'; ALUOP <= "10";
+            case funct is
+                when "100000" => Operation <= "010"; -- add
+                when "100010" => Operation <= "110"; -- sub
+                when "100100" => Operation <= "000"; -- and
+                when "100101" => Operation <= "001"; -- or
+                when "100111" => Operation <= "101"; -- not via NOR with $zero
+                when "000000" => Operation <= "011"; -- sll
+                when "000010" => Operation <= "100"; -- srl
+                when "101010" => Operation <= "111"; -- slt
+                when others   => Operation <= "010";
+            end case;
+
+        elsif opcode = "100011" then
+            -- lw: rt is destination; ALU adds base + offset; write memory data.
+            RegDst <= '0'; ALUSrc <= '1'; MemToReg <= '1';
+            RegWrite <= '1'; MemRead <= '1';
+            Operation <= "010"; ALUOP <= "00";
+
+        elsif opcode = "101011" then
+            -- sw: RegDst and MemToReg do not matter.
+            RegDst <= '0'; RegDst_NA <= '1';
+            ALUSrc <= '1';
+            MemToReg <= '0'; MemToReg_NA <= '1';
+            MemWrite <= '1';
+            Operation <= "010"; ALUOP <= "00";
+
+        elsif opcode = "000100" then
+            -- beq: compare two registers; branch MUX is relevant.
+            RegDst <= '0'; RegDst_NA <= '1';
+            ALUSrc <= '0';
+            MemToReg <= '0'; MemToReg_NA <= '1';
+            Branch <= '1'; PCSrc <= '1';
+            Operation <= "110"; ALUOP <= "01";
+
+        elsif opcode = "001000" then
+            -- addi: rt destination, register + immediate.
+            RegDst <= '0'; ALUSrc <= '1'; MemToReg <= '0';
+            RegWrite <= '1'; Operation <= "010"; ALUOP <= "00";
+
+        elsif opcode = "001010" then
+            -- slti: rt destination, register compared with immediate.
+            RegDst <= '0'; ALUSrc <= '1'; MemToReg <= '0';
+            RegWrite <= '1'; Operation <= "111"; ALUOP <= "10";
+
+        elsif opcode = "000101" then
+            -- bne: same as beq; mips_top inverts the Zero condition.
+            RegDst_NA <= '1'; MemToReg_NA <= '1';
+            Branch <= '1'; PCSrc <= '1';
+            Operation <= "110"; ALUOP <= "01";
+        end if;
+    end process;
+end simple;
